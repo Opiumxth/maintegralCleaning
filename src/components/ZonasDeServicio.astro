@@ -1,0 +1,83 @@
+---
+import { ORLANDO_AREAS, TAMPA_AREAS } from '../lib/contact';
+
+const groups = [
+	{ title: 'Orlando Area', areas: ORLANDO_AREAS },
+	{ title: 'Tampa Bay Area', areas: TAMPA_AREAS },
+];
+---
+
+<section id="areas" class="section areas">
+	<div class="container">
+		<div class="section-header section-header--center reveal">
+			<span class="eyebrow">Where We Work</span>
+			<h2 class="section-title">Proudly Serving Orlando &amp; Tampa Bay</h2>
+			<hr class="divider" />
+		</div>
+
+		<div class="areas__grid">
+			{groups.map((group, i) => (
+				<div class="areas__card reveal" style={`--reveal-delay:${i * 0.08}s`}>
+					<h3 class="areas__card-title">{group.title}</h3>
+					<ul class="areas__list">
+						{group.areas.map((area) => (
+							<li>
+								<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+									<circle cx="12" cy="12" r="9.25" stroke="currentColor" stroke-width="1.6"></circle>
+									<path d="M8 12.5l2.6 2.6L16.5 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+								</svg>
+								{area}
+							</li>
+						))}
+					</ul>
+				</div>
+			))}
+		</div>
+	</div>
+</section>
+
+<style>
+	.areas__grid {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 2rem;
+	}
+
+	.areas__card {
+		background: color-mix(in srgb, var(--color-warm) 22%, var(--color-bg));
+		border-radius: var(--radius);
+		padding: clamp(1.75rem, 4vw, 2.5rem);
+	}
+
+	.areas__card-title {
+		font-size: 1.2rem;
+	}
+
+	.areas__list {
+		margin-top: 1.25rem;
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		gap: 0.9rem 1rem;
+	}
+
+	.areas__list li {
+		display: flex;
+		align-items: center;
+		gap: 0.55rem;
+		font-size: 0.95rem;
+		color: var(--color-primary);
+	}
+
+	.areas__list svg {
+		width: 18px;
+		height: 18px;
+		color: var(--color-accent);
+		flex-shrink: 0;
+	}
+
+	@media (min-width: 768px) {
+		.areas__grid {
+			grid-template-columns: repeat(2, 1fr);
+		}
+	}
+</style>

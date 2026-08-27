@@ -1,0 +1,33 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import PorQueElegirnos from '../components/PorQueElegirnos.astro';
+import Servicios from '../components/Servicios.astro';
+import Nosotros from '../components/Nosotros.astro';
+import Testimonios from '../components/Testimonios.astro';
+import LlamadoFinal from '../components/LlamadoFinal.astro';
+import ZonasDeServicio from '../components/ZonasDeServicio.astro';
+import Contacto from '../components/Contacto.astro';
+import Redes from '../components/Redes.astro';
+import Footer from '../components/Footer.astro';
+import BotonWhatsapp from '../components/BotonWhatsapp.astro';
+---
+
+<Layout>
+	<div id="header-sentinel" aria-hidden="true"></div>
+	<Header />
+	<main id="main">
+		<Hero />
+		<PorQueElegirnos />
+		<Servicios />
+		<Nosotros />
+		<Testimonios />
+		<LlamadoFinal />
+		<ZonasDeServicio />
+		<Contacto />
+		<Redes />
+	</main>
+	<Footer />
+	<BotonWhatsapp />
+</Layout>

@@ -1,0 +1,76 @@
+---
+import Photo from './Photo.astro';
+---
+
+<section id="about" class="section about">
+	<div class="container about__grid">
+		<div class="about__media reveal">
+			<Photo
+				src="/img/nosotros.jpg"
+				alt="Maintegral Cleaning team member servicing a commercial space"
+				ratio="4/5"
+			/>
+		</div>
+
+		<div class="about__content reveal" style="--reveal-delay:0.1s">
+			<span class="eyebrow">About Us</span>
+			<h2 class="section-title">Experience You Can Trust</h2>
+			<hr class="divider" />
+
+			<p class="about__text">
+				Maintegral Cleaning LLC was formally founded in 2022, but our team brings more than
+				10 years of combined experience in commercial cleaning to every job site.
+			</p>
+			<p class="about__text">
+				We specialize in the demanding standards of restaurant and fast-food environments,
+				while also serving offices, retail spaces, and commercial buildings throughout Orlando
+				and Tampa Bay.
+			</p>
+			<p class="about__text">
+				Every member of our crew is trained and uniformed, and held to the same standard:
+				show up on time, do the job right, and leave every space ready for business.
+			</p>
+		</div>
+	</div>
+</section>
+
+<style>
+	.about__grid {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: clamp(2.5rem, 5vw, 4rem);
+		align-items: center;
+	}
+
+	.about__media {
+		border-radius: var(--radius);
+		overflow: hidden;
+		box-shadow: var(--shadow-md);
+		max-width: 460px;
+		margin-inline: auto;
+		width: 100%;
+	}
+
+	.about__content {
+		max-width: 60ch;
+	}
+
+	.about__text {
+		margin-top: 1.25rem;
+		font-size: 1.05rem;
+	}
+
+	.about__text:first-of-type {
+		margin-top: 1.5rem;
+	}
+
+	@media (min-width: 860px) {
+		.about__grid {
+			grid-template-columns: 0.85fr 1fr;
+		}
+
+		.about__media {
+			margin-inline: 0;
+		}
+	}
+</style>

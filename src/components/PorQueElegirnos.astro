@@ -1,0 +1,236 @@
+---
+const stats: { value: string; label: string; icon: string; circle: boolean }[] = [
+	{
+		value: '2022',
+		label: 'Founded',
+		icon: 'M3 4h18v17H3Z M3 9h18 M8 2v4M16 2v4',
+		circle: false,
+	},
+	{
+		value: '10+ Years',
+		label: 'Combined team experience',
+		icon: 'M12 3l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.6 9.1l5.8-.8L12 3Z',
+		circle: false,
+	},
+	{
+		value: 'Orlando & Tampa',
+		label: 'Service area',
+		icon: 'M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z',
+		circle: true,
+	},
+	{
+		value: 'Insured & Bonded',
+		label: 'Full coverage on every job',
+		icon: 'M12 3l7 3v6c0 5-3.2 8.5-7 9-3.8-.5-7-4-7-9V6Z M9 12.2l2 2 4-4.4',
+		circle: false,
+	},
+];
+
+const differentiators = [
+	{
+		title: 'Experience with High-Demand Sites',
+		description: 'Trained to handle demanding, high-traffic commercial environments.',
+		icon: 'M12 3l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.6 9.1l5.8-.8L12 3Z',
+	},
+	{
+		title: 'Restaurant Cleaning Specialists',
+		description: 'Deep familiarity with restaurant and fast-food sanitation standards.',
+		icon: 'fork',
+	},
+	{
+		title: 'Biodegradable Products',
+		description: 'Effective, environmentally responsible cleaning products.',
+		icon: 'leaf',
+	},
+	{
+		title: '24/7 Support',
+		description: 'Always reachable to schedule, adjust, or resolve requests.',
+		icon: 'clock',
+	},
+];
+---
+
+<section id="why-us" class="section why-us">
+	<span class="why-us__watermark" aria-hidden="true">
+		<svg viewBox="0 0 48 48" fill="none">
+			<path d="M6 22 24 7 42 22" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+			<path d="M11 19v21h26V19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+			<path d="M20 40V28h8v12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+		</svg>
+	</span>
+
+	<div class="container">
+		<div class="section-header section-header--center reveal">
+			<span class="eyebrow">Why Choose Us</span>
+			<h2 class="section-title">Reliability You Can Count On</h2>
+			<hr class="divider" />
+		</div>
+
+		<div class="why-us__stats">
+			{stats.map((stat, i) => (
+				<div class="why-us__stat reveal" style={`--reveal-delay:${i * 0.08}s`}>
+					<span class="why-us__stat-icon">
+						<svg viewBox="0 0 24 24" fill="none">
+							<path d={stat.icon} stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+							{stat.circle && <circle cx="12" cy="10" r="2.4" stroke="currentColor" stroke-width="1.6"></circle>}
+						</svg>
+					</span>
+					<span class="why-us__stat-value">{stat.value}</span>
+					<span class="why-us__stat-label">{stat.label}</span>
+				</div>
+			))}
+		</div>
+
+		<div class="why-us__grid">
+			{differentiators.map((item, i) => (
+				<div class="why-us__card reveal" style={`--reveal-delay:${i * 0.08}s`}>
+					<span class="why-us__icon">
+						{item.icon === 'fork' && (
+							<svg viewBox="0 0 24 24" fill="none">
+								<path d="M6 2v6a1.5 1.5 0 0 0 3 0V2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+								<path d="M7.5 2v18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+								<path d="M17 2c-2.2 1.4-3 4-3 6.5 0 1.9 1 3 2 3.5V20" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+							</svg>
+						)}
+						{item.icon === 'leaf' && (
+							<svg viewBox="0 0 24 24" fill="none">
+								<path d="M20 4c-9 0-15 5-15 13 0 1.5.3 2.5.3 2.5S6 20 8 18c6-6 12-8 12-14Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path>
+								<path d="M5 19c3-5 7-9 12-12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path>
+							</svg>
+						)}
+						{item.icon === 'clock' && (
+							<svg viewBox="0 0 24 24" fill="none">
+								<circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"></circle>
+								<path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+							</svg>
+						)}
+						{item.icon !== 'fork' && item.icon !== 'leaf' && item.icon !== 'clock' && (
+							<svg viewBox="0 0 24 24" fill="none">
+								<path d={item.icon} stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"></path>
+							</svg>
+						)}
+					</span>
+					<h3 class="why-us__card-title">{item.title}</h3>
+					<p class="why-us__card-desc">{item.description}</p>
+				</div>
+			))}
+		</div>
+	</div>
+</section>
+
+<style>
+	.why-us {
+		overflow: hidden;
+	}
+
+	.why-us__watermark {
+		position: absolute;
+		top: -5%;
+		right: -4%;
+		width: clamp(220px, 30vw, 420px);
+		color: var(--color-primary);
+		opacity: 0.035;
+		pointer-events: none;
+	}
+
+	.why-us__stats {
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		gap: 1.1rem;
+		margin-bottom: clamp(3rem, 6vw, 4.5rem);
+	}
+
+	.why-us__stat {
+		text-align: center;
+		padding: 1.75rem 1rem;
+		border-radius: var(--radius);
+		background: color-mix(in srgb, var(--color-warm) 22%, var(--color-bg));
+		border-top: 3px solid var(--color-warm);
+	}
+
+	.why-us__stat-icon {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 42px;
+		height: 42px;
+		border-radius: var(--radius);
+		background: var(--color-bg);
+		color: var(--color-accent);
+		margin-bottom: 0.9rem;
+	}
+
+	.why-us__stat-icon svg {
+		width: 20px;
+		height: 20px;
+	}
+
+	.why-us__stat-value {
+		display: block;
+		font-family: var(--font-heading);
+		font-weight: 700;
+		font-size: clamp(1.1rem, 2.2vw, 1.5rem);
+		color: var(--color-primary);
+		line-height: 1.2;
+	}
+
+	.why-us__stat-label {
+		display: block;
+		margin-top: 0.4rem;
+		font-size: 0.85rem;
+		color: var(--color-primary);
+	}
+
+	.why-us__grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+		gap: 2rem;
+		max-width: 1080px;
+		margin-inline: auto;
+	}
+
+	.why-us__card {
+		padding: 1.5rem;
+		border-radius: var(--radius);
+		background: var(--color-bg);
+		transition: transform 0.22s var(--ease-out), box-shadow 0.22s var(--ease-out);
+	}
+
+	.why-us__card:hover {
+		transform: translateY(-4px);
+		box-shadow: var(--shadow-sm);
+	}
+
+	.why-us__icon {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 48px;
+		height: 48px;
+		border-radius: var(--radius);
+		background: color-mix(in srgb, var(--color-warm) 22%, var(--color-bg));
+		color: var(--color-primary);
+	}
+
+	.why-us__icon svg {
+		width: 22px;
+		height: 22px;
+	}
+
+	.why-us__card-title {
+		margin-top: 1rem;
+		font-size: 1.05rem;
+	}
+
+	.why-us__card-desc {
+		margin-top: 0.5rem;
+		font-size: 0.92rem;
+		color: var(--color-primary);
+	}
+
+	@media (min-width: 640px) {
+		.why-us__stats {
+			grid-template-columns: repeat(4, 1fr);
+		}
+	}
+</style>

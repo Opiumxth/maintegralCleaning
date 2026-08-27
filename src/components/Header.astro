@@ -1,0 +1,285 @@
+---
+import { getWhatsappUrl } from '../lib/contact';
+
+const whatsappUrl = getWhatsappUrl();
+
+const links = [
+	{ href: '#services', label: 'Services' },
+	{ href: '#about', label: 'About Us' },
+	{ href: '#areas', label: 'Service Areas' },
+	{ href: '#contact', label: 'Contact' },
+];
+---
+
+<header id="site-header" class="header">
+	<div class="container header__inner">
+		<a class="brand" href="#hero" aria-label="Maintegral Cleaning LLC — back to top">
+			<img class="brand__icon" src="/maintegrla_iso.png" alt="" />
+			<img class="brand__wordmark" src="/maintegral_cleaning_texto.png" alt="Maintegral Cleaning" />
+		</a>
+
+		<nav class="nav" id="nav-menu" aria-label="Primary">
+			<ul class="nav__links">
+				{links.map((link) => (
+					<li><a href={link.href}>{link.label}</a></li>
+				))}
+			</ul>
+
+			<a class="btn btn-primary btn-sm nav__cta" href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+				<svg viewBox="0 0 24 24" aria-hidden="true">
+					<path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.372-.025-.521-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"></path>
+					<path fill="currentColor" d="M12.004 2.003c-5.514 0-9.997 4.483-9.997 9.997 0 1.763.462 3.483 1.34 4.997L2 22l5.116-1.341a9.96 9.96 0 0 0 4.888 1.281h.004c5.514 0 9.997-4.483 9.997-9.997 0-2.671-1.04-5.182-2.929-7.071a9.93 9.93 0 0 0-7.072-2.869zm0 18.174h-.003a8.19 8.19 0 0 1-4.174-1.143l-.3-.178-3.036.797.81-2.96-.196-.304a8.166 8.166 0 0 1-1.257-4.389c0-4.516 3.674-8.19 8.192-8.19a8.14 8.14 0 0 1 5.792 2.401 8.14 8.14 0 0 1 2.398 5.793c0 4.517-3.675 8.191-8.192 8.191z"></path>
+				</svg>
+				<span class="nav__cta-label">WhatsApp</span>
+			</a>
+		</nav>
+
+		<button
+			id="nav-toggle"
+			class="nav-toggle"
+			type="button"
+			aria-label="Toggle navigation menu"
+			aria-controls="nav-menu"
+			aria-expanded="false"
+		>
+			<span></span>
+			<span></span>
+			<span></span>
+		</button>
+	</div>
+</header>
+
+<style>
+	.header {
+		position: fixed;
+		top: 0;
+		left: 0;
+		width: 100%;
+		z-index: 1000;
+		background: transparent;
+		transition:
+			background-color 0.22s var(--ease-out),
+			backdrop-filter 0.22s var(--ease-out),
+			box-shadow 0.22s var(--ease-out);
+	}
+
+	.header.is-scrolled {
+		background: color-mix(in srgb, var(--color-bg) 75%, transparent);
+		backdrop-filter: blur(8px);
+		-webkit-backdrop-filter: blur(8px);
+		box-shadow: var(--shadow-sm);
+	}
+
+	.header__inner {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		padding-block: 1rem;
+	}
+
+	.brand {
+		display: flex;
+		align-items: center;
+		gap: 0.65rem;
+		flex-shrink: 0;
+	}
+
+	.brand__icon {
+		height: 34px;
+		width: auto;
+		display: block;
+		flex-shrink: 0;
+	}
+
+	.brand__wordmark {
+		height: 26px;
+		width: auto;
+		display: block;
+	}
+
+	.nav {
+		display: flex;
+		align-items: center;
+		gap: 2.25rem;
+	}
+
+	.nav__links {
+		display: none;
+		align-items: center;
+		gap: 2rem;
+	}
+
+	.nav__links a {
+		position: relative;
+		font-weight: 500;
+		font-size: 0.95rem;
+		color: var(--color-primary);
+		padding-bottom: 4px;
+	}
+
+	.nav__links a::after {
+		content: '';
+		position: absolute;
+		left: 0;
+		bottom: 0;
+		width: 100%;
+		height: 2px;
+		background: var(--color-accent);
+		transform: scaleX(0);
+		transform-origin: left;
+		transition: transform 0.2s var(--ease-out);
+	}
+
+	.nav__links a:hover::after {
+		transform: scaleX(1);
+	}
+
+	.header:not(.is-scrolled) .nav__links a {
+		color: #fff;
+	}
+
+	.nav__cta {
+		display: none;
+	}
+
+	.nav-toggle {
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		align-items: center;
+		gap: 5px;
+		width: 40px;
+		height: 40px;
+		border-radius: var(--radius);
+		flex-shrink: 0;
+	}
+
+	.nav-toggle span {
+		display: block;
+		width: 22px;
+		height: 2px;
+		background: var(--color-primary);
+		transition: all 0.25s var(--ease-out);
+	}
+
+	.header:not(.is-scrolled) .nav-toggle span {
+		background: #fff;
+	}
+
+	.nav-toggle[aria-expanded='true'] span:nth-child(1) {
+		transform: translateY(7px) rotate(45deg);
+	}
+
+	.nav-toggle[aria-expanded='true'] span:nth-child(2) {
+		opacity: 0;
+	}
+
+	.nav-toggle[aria-expanded='true'] span:nth-child(3) {
+		transform: translateY(-7px) rotate(-45deg);
+	}
+
+	.header.is-scrolled .nav-toggle[aria-expanded='true'] span,
+	body.nav-open .header .nav-toggle span {
+		background: var(--color-primary);
+	}
+
+	@media (min-width: 900px) {
+		.nav__links {
+			display: flex;
+		}
+
+		.nav__cta {
+			display: inline-flex;
+		}
+
+		.nav-toggle {
+			display: none;
+		}
+	}
+
+	@media (max-width: 899.98px) {
+		.nav {
+			position: fixed;
+			top: var(--header-height);
+			left: 0;
+			right: 0;
+			flex-direction: column;
+			align-items: stretch;
+			gap: 0;
+			background: var(--color-bg);
+			box-shadow: var(--shadow-md);
+			max-height: 0;
+			overflow: hidden;
+			transition: max-height 0.3s ease;
+		}
+
+		.nav.is-open {
+			max-height: 480px;
+		}
+
+		.nav__links {
+			display: flex;
+			flex-direction: column;
+			gap: 0;
+			padding: 0.5rem 1.5rem;
+		}
+
+		.nav__links a {
+			display: block;
+			padding: 0.85rem 0;
+			border-bottom: 1px solid var(--color-bg-alt);
+			color: var(--color-primary) !important;
+		}
+
+		.nav__cta {
+			display: inline-flex;
+			margin: 1rem 1.5rem 1.5rem;
+		}
+	}
+
+	@media (min-width: 640px) and (max-width: 899.98px) {
+		.nav__cta-label {
+			display: inline;
+		}
+	}
+</style>
+
+<script>
+	const header = document.getElementById('site-header');
+	const toggle = document.getElementById('nav-toggle');
+	const menu = document.getElementById('nav-menu');
+	const sentinel = document.getElementById('header-sentinel');
+
+	if (sentinel && 'IntersectionObserver' in window) {
+		const scrollObserver = new IntersectionObserver(
+			([entry]) => header?.classList.toggle('is-scrolled', !entry.isIntersecting),
+			{ rootMargin: '-100px 0px 0px 0px', threshold: 0 },
+		);
+		scrollObserver.observe(sentinel);
+	} else {
+		const onScroll = () => header?.classList.toggle('is-scrolled', window.scrollY > 100);
+		onScroll();
+		window.addEventListener('scroll', onScroll, { passive: true });
+	}
+
+	const closeMenu = () => {
+		menu?.classList.remove('is-open');
+		toggle?.setAttribute('aria-expanded', 'false');
+		document.body.classList.remove('nav-open');
+	};
+
+	toggle?.addEventListener('click', () => {
+		const isOpen = menu?.classList.toggle('is-open');
+		toggle.setAttribute('aria-expanded', String(!!isOpen));
+		document.body.classList.toggle('nav-open', !!isOpen);
+	});
+
+	menu?.querySelectorAll('a').forEach((link) => {
+		link.addEventListener('click', closeMenu);
+	});
+
+	document.addEventListener('keydown', (event) => {
+		if (event.key === 'Escape') closeMenu();
+	});
+</script>

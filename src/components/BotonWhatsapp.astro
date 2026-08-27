@@ -1,0 +1,55 @@
+---
+import { getWhatsappUrl } from '../lib/contact';
+
+const whatsappUrl = getWhatsappUrl();
+---
+
+<a class="wa-fab" href={whatsappUrl} target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp">
+	<svg viewBox="0 0 24 24" aria-hidden="true">
+		<path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.372-.025-.521-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"></path>
+		<path fill="currentColor" d="M12.004 2.003c-5.514 0-9.997 4.483-9.997 9.997 0 1.763.462 3.483 1.34 4.997L2 22l5.116-1.341a9.96 9.96 0 0 0 4.888 1.281h.004c5.514 0 9.997-4.483 9.997-9.997 0-2.671-1.04-5.182-2.929-7.071a9.93 9.93 0 0 0-7.072-2.869zm0 18.174h-.003a8.19 8.19 0 0 1-4.174-1.143l-.3-.178-3.036.797.81-2.96-.196-.304a8.166 8.166 0 0 1-1.257-4.389c0-4.516 3.674-8.19 8.192-8.19a8.14 8.14 0 0 1 5.792 2.401 8.14 8.14 0 0 1 2.398 5.793c0 4.517-3.675 8.191-8.192 8.191z"></path>
+	</svg>
+</a>
+
+<style>
+	.wa-fab {
+		position: fixed;
+		right: 1.25rem;
+		bottom: 1.25rem;
+		width: 56px;
+		height: 56px;
+		border-radius: 50%;
+		background: var(--color-primary);
+		color: #fff;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		box-shadow: var(--shadow-md);
+		z-index: 900;
+		transition: transform 0.2s var(--ease-out), background-color 0.2s var(--ease-out);
+	}
+
+	.wa-fab:hover {
+		background: color-mix(in srgb, var(--color-primary) 85%, black);
+		transform: translateY(-3px);
+	}
+
+	.wa-fab svg {
+		width: 28px;
+		height: 28px;
+	}
+
+	@media (min-width: 768px) {
+		.wa-fab {
+			width: 60px;
+			height: 60px;
+			right: 2rem;
+			bottom: 2rem;
+		}
+
+		.wa-fab svg {
+			width: 30px;
+			height: 30px;
+		}
+	}
+</style>
