@@ -56,17 +56,7 @@ const links = [
 		left: 0;
 		width: 100%;
 		z-index: 1000;
-		background: transparent;
-		transition:
-			background-color 0.22s var(--ease-out),
-			backdrop-filter 0.22s var(--ease-out),
-			box-shadow 0.22s var(--ease-out);
-	}
-
-	.header.is-scrolled {
-		background: color-mix(in srgb, var(--color-bg) 75%, transparent);
-		backdrop-filter: blur(8px);
-		-webkit-backdrop-filter: blur(8px);
+		background: var(--color-bg);
 		box-shadow: var(--shadow-sm);
 	}
 
@@ -135,10 +125,6 @@ const links = [
 		transform: scaleX(1);
 	}
 
-	.header:not(.is-scrolled) .nav__links a {
-		color: #fff;
-	}
-
 	.nav__cta {
 		display: none;
 	}
@@ -163,10 +149,6 @@ const links = [
 		transition: all 0.25s var(--ease-out);
 	}
 
-	.header:not(.is-scrolled) .nav-toggle span {
-		background: #fff;
-	}
-
 	.nav-toggle[aria-expanded='true'] span:nth-child(1) {
 		transform: translateY(7px) rotate(45deg);
 	}
@@ -177,11 +159,6 @@ const links = [
 
 	.nav-toggle[aria-expanded='true'] span:nth-child(3) {
 		transform: translateY(-7px) rotate(-45deg);
-	}
-
-	.header.is-scrolled .nav-toggle[aria-expanded='true'] span,
-	body.nav-open .header .nav-toggle span {
-		background: var(--color-primary);
 	}
 
 	@media (min-width: 900px) {
@@ -246,22 +223,8 @@ const links = [
 </style>
 
 <script>
-	const header = document.getElementById('site-header');
 	const toggle = document.getElementById('nav-toggle');
 	const menu = document.getElementById('nav-menu');
-	const sentinel = document.getElementById('header-sentinel');
-
-	if (sentinel && 'IntersectionObserver' in window) {
-		const scrollObserver = new IntersectionObserver(
-			([entry]) => header?.classList.toggle('is-scrolled', !entry.isIntersecting),
-			{ rootMargin: '-100px 0px 0px 0px', threshold: 0 },
-		);
-		scrollObserver.observe(sentinel);
-	} else {
-		const onScroll = () => header?.classList.toggle('is-scrolled', window.scrollY > 100);
-		onScroll();
-		window.addEventListener('scroll', onScroll, { passive: true });
-	}
 
 	const closeMenu = () => {
 		menu?.classList.remove('is-open');

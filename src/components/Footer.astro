@@ -42,7 +42,12 @@ const links = [
 	</div>
 
 	<div class="footer__bottom">
-		<p>&copy; {year} {BUSINESS_NAME}. All rights reserved.</p>
+		<div class="footer__bottom-inner">
+			<p>&copy; {year} {BUSINESS_NAME}. All rights reserved.</p>
+			<p class="footer__credit">
+				Made by <a href="https://www.instagram.com/somos_mad_pe/" target="_blank" rel="noopener">MAD</a> Agency
+			</p>
+		</div>
 	</div>
 </footer>
 
@@ -115,12 +120,30 @@ const links = [
 		border-top: 1px solid rgba(255, 255, 255, 0.12);
 	}
 
-	.footer__bottom p {
+	.footer__bottom-inner {
 		max-width: var(--container-width);
 		margin-inline: auto;
 		padding: 1.5rem clamp(1.25rem, 4vw, 2.5rem);
-		font-size: 0.82rem;
 		text-align: center;
+	}
+
+	.footer__bottom-inner p {
+		font-size: 0.82rem;
+	}
+
+	.footer__credit {
+		margin-top: 0.4rem;
+		font-size: 0.78rem;
+		color: rgba(255, 255, 255, 0.5);
+	}
+
+	.footer__credit a {
+		color: inherit;
+		transition: color 0.18s var(--ease-out);
+	}
+
+	.footer__credit a:hover {
+		color: var(--color-accent);
 	}
 
 	@media (min-width: 768px) {

@@ -60,15 +60,6 @@ const {
 		--ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 	}
 
-	#header-sentinel {
-		position: absolute;
-		top: 0;
-		left: 0;
-		width: 1px;
-		height: 1px;
-		pointer-events: none;
-	}
-
 	*,
 	*::before,
 	*::after {
@@ -78,11 +69,13 @@ const {
 	html {
 		scroll-behavior: smooth;
 		-webkit-text-size-adjust: 100%;
+		overflow-x: hidden;
 	}
 
 	body {
 		margin: 0;
 		min-width: 375px;
+		overflow-x: hidden;
 		font-family: var(--font-body);
 		font-size: 1.05rem;
 		line-height: 1.65;
@@ -273,21 +266,31 @@ const {
 	/* Buttons */
 
 	.btn {
+		box-sizing: border-box;
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
+		flex-wrap: wrap;
 		gap: 0.6em;
+		max-width: 100%;
 		padding: 0.9rem 1.9rem;
 		border-radius: var(--radius);
 		font-weight: 600;
 		font-size: 0.95rem;
 		white-space: nowrap;
+		text-align: center;
 		border: 2px solid transparent;
 		transition:
 			background-color 0.18s var(--ease-out),
 			color 0.18s var(--ease-out),
 			border-color 0.18s var(--ease-out),
 			transform 0.15s var(--ease-out);
+	}
+
+	@media (max-width: 480px) {
+		.btn {
+			white-space: normal;
+		}
 	}
 
 	.btn:active {
@@ -297,6 +300,7 @@ const {
 	.btn svg {
 		width: 1.1em;
 		height: 1.1em;
+		flex-shrink: 0;
 	}
 
 	.btn-primary {

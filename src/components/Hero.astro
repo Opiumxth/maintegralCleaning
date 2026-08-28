@@ -8,7 +8,7 @@ const whatsappUrl = getWhatsappUrl();
 <section id="hero" class="hero">
 	<div class="hero__bg">
 		<Photo
-			src="/img/hero.jpg"
+			src="/hero_wallpaper.jpg"
 			alt="Maintegral Cleaning crew performing commercial cleaning at a client facility"
 			loading="eager"
 			fetchpriority="high"
@@ -81,10 +81,29 @@ const whatsappUrl = getWhatsappUrl();
 		height: 100%;
 	}
 
+	.hero__bg :global(.media img) {
+		animation: hero-zoom 20s linear forwards;
+	}
+
+	@keyframes hero-zoom {
+		from {
+			transform: scale(1);
+		}
+		to {
+			transform: scale(1.08);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.hero__bg :global(.media img) {
+			animation: none;
+		}
+	}
+
 	.hero__overlay {
 		position: absolute;
 		inset: 0;
-		background: color-mix(in srgb, var(--color-primary) 70%, transparent);
+		background: color-mix(in srgb, var(--color-primary) 4%, transparent);
 	}
 
 	.hero__content {
@@ -103,7 +122,7 @@ const whatsappUrl = getWhatsappUrl();
 	}
 
 	.hero__eyebrow {
-		color: var(--color-secondary);
+		color: #fff;
 	}
 
 	.hero__eyebrow svg {
@@ -160,14 +179,14 @@ const whatsappUrl = getWhatsappUrl();
 	}
 
 	.hero__btn-secondary {
-		color: var(--color-secondary);
-		border-color: var(--color-secondary);
+		color: #fff;
+		border-color: #fff;
 	}
 
 	.hero__btn-secondary:hover {
-		background: var(--color-secondary);
-		border-color: var(--color-secondary);
-		color: #fff;
+		background: #fff;
+		border-color: #fff;
+		color: var(--color-primary);
 	}
 </style>
 
