@@ -7,7 +7,7 @@ const groups = [
 ];
 ---
 
-<section id="areas" class="section areas">
+<section id="areas" class="section section-alt areas">
 	<div class="container">
 		<div class="section-header section-header--center reveal">
 			<span class="eyebrow">Where We Work</span>
@@ -48,7 +48,8 @@ const groups = [
 	}
 
 	.areas__card {
-		background: color-mix(in srgb, var(--color-warm) 22%, var(--color-bg));
+		background: var(--color-bg);
+		border-top: 3px solid var(--color-warm);
 		border-radius: var(--radius);
 		padding: clamp(1.75rem, 4vw, 2.5rem);
 	}

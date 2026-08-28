@@ -31,7 +31,7 @@ const whatsappUrl = getWhatsappUrl();
 				Orlando &amp; Tampa, Florida
 			</span>
 
-			<h1>Professional Commercial Cleaning <span class="hero__highlight">Services</span></h1>
+			<h1>Professional<br />Commercial<br /><span class="hero__highlight">Cleaning Services</span></h1>
 		</div>
 
 		<div class="hero__col hero__col--support">
@@ -103,7 +103,7 @@ const whatsappUrl = getWhatsappUrl();
 	.hero__overlay {
 		position: absolute;
 		inset: 0;
-		background: color-mix(in srgb, var(--color-primary) 4%, transparent);
+		background-color: rgba(0, 0, 0, 0.5);
 	}
 
 	.hero__content {
@@ -113,7 +113,7 @@ const whatsappUrl = getWhatsappUrl();
 		display: grid;
 		grid-template-columns: 1fr;
 		gap: 2rem;
-		max-width: 1080px;
+		max-width: 1200px;
 	}
 
 	.hero__col--support {
@@ -122,7 +122,7 @@ const whatsappUrl = getWhatsappUrl();
 	}
 
 	.hero__eyebrow {
-		color: #fff;
+		color: var(--color-warm);
 	}
 
 	.hero__eyebrow svg {
@@ -132,7 +132,7 @@ const whatsappUrl = getWhatsappUrl();
 
 	.hero h1 {
 		color: #fff;
-		font-size: clamp(2.25rem, 5.5vw, 3.75rem);
+		font-size: clamp(2.2rem, 9vw, 5rem);
 		margin-top: 0.5em;
 	}
 
@@ -155,15 +155,19 @@ const whatsappUrl = getWhatsappUrl();
 		margin-top: 1.75rem;
 	}
 
-	@media (min-width: 900px) {
+	@media (min-width: 1200px) {
 		.hero__content {
-			grid-template-columns: 1.3fr 1fr;
+			grid-template-columns: 2.3fr 1fr;
 			align-items: end;
 			gap: 3rem;
 		}
 
 		.hero__col--support {
 			padding-bottom: 0.5rem;
+		}
+
+		.hero h1 {
+			font-size: clamp(4.5rem, 4vw, 5rem);
 		}
 	}
 
@@ -199,6 +203,7 @@ const whatsappUrl = getWhatsappUrl();
 
 	if (hero && heroContent && !prefersReducedMotion) {
 		const PARALLAX_FACTOR = 0.25;
+		const FADE_END_RATIO = 0.75;
 		let heroVisible = true;
 		let ticking = false;
 
@@ -217,6 +222,9 @@ const whatsappUrl = getWhatsappUrl();
 			const heroHeight = hero.offsetHeight;
 			const scrolled = Math.min(Math.max(window.scrollY, 0), heroHeight);
 			heroContent.style.transform = `translateY(${scrolled * PARALLAX_FACTOR}px)`;
+
+			const fadeProgress = Math.min(scrolled / (heroHeight * FADE_END_RATIO), 1);
+			heroContent.style.opacity = String(1 - fadeProgress);
 		};
 
 		window.addEventListener(

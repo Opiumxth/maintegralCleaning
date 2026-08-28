@@ -1,0 +1,115 @@
+---
+const coverage = [
+	{ label: 'Each Occurrence', amount: '$1,000,000' },
+	{ label: 'General Aggregate', amount: '$2,000,000' },
+	{ label: 'Products/Completed Operations Aggregate', amount: '$2,000,000' },
+	{ label: 'Personal & Advertising Injury', amount: '$1,000,000' },
+	{ label: 'Damage to Rented Premises', amount: '$100,000' },
+	{ label: 'Medical Expense (Any One Person)', amount: '$5,000' },
+];
+---
+
+<section id="coverage" class="section coverage">
+	<div class="container coverage__grid">
+		<div class="coverage__intro reveal">
+			<span class="eyebrow">Your Protection</span>
+			<h2 class="section-title">Insured &amp; Bonded</h2>
+			<hr class="divider" />
+			<p class="section-lede">
+				Every job is backed by comprehensive general liability coverage — so your property, your
+				team, and your business are protected from day one.
+			</p>
+			<span class="coverage__badge">
+				<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+					<path d="M12 3l7 3v6c0 5-3.2 8.5-7 9-3.8-.5-7-4-7-9V6Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path>
+					<path d="M9 12.2l2 2 4-4.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+				</svg>
+				General Liability Coverage
+			</span>
+		</div>
+
+		<dl class="coverage__table reveal" style="--reveal-delay:0.1s">
+			{coverage.map((item) => (
+				<div class="coverage__row">
+					<dt>{item.label}</dt>
+					<dd>{item.amount}</dd>
+				</div>
+			))}
+		</dl>
+	</div>
+</section>
+
+<style>
+	.coverage__grid {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: clamp(2.5rem, 5vw, 4rem);
+		align-items: center;
+	}
+
+	.coverage__intro .section-lede {
+		margin-top: 1rem;
+	}
+
+	.coverage__badge {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.6em;
+		margin-top: 1.75rem;
+		padding: 0.65rem 1.1rem;
+		border-radius: var(--radius);
+		background: color-mix(in srgb, var(--color-warm) 22%, var(--color-bg));
+		color: var(--color-accent);
+		font-weight: 600;
+		font-size: 0.88rem;
+	}
+
+	.coverage__badge svg {
+		width: 18px;
+		height: 18px;
+		flex-shrink: 0;
+	}
+
+	.coverage__table {
+		margin: 0;
+		padding: clamp(1.75rem, 4vw, 2.5rem);
+		border-radius: var(--radius);
+		background: color-mix(in srgb, var(--color-warm) 12%, var(--color-bg));
+	}
+
+	.coverage__row {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		align-items: baseline;
+		gap: 0.5rem 1.5rem;
+		padding-block: 0.9rem;
+		border-top: 1px solid var(--color-warm);
+	}
+
+	.coverage__row:first-child {
+		border-top: none;
+		padding-top: 0;
+	}
+
+	.coverage__row dt {
+		font-size: 0.92rem;
+		color: var(--color-primary);
+		max-width: 30ch;
+	}
+
+	.coverage__row dd {
+		margin: 0;
+		font-family: var(--font-heading);
+		font-weight: 700;
+		font-size: 1.05rem;
+		color: var(--color-primary);
+		white-space: nowrap;
+	}
+
+	@media (min-width: 860px) {
+		.coverage__grid {
+			grid-template-columns: 1fr 1.1fr;
+		}
+	}
+</style>

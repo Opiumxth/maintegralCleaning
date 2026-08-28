@@ -12,7 +12,13 @@ const testimonials = [
 		author: 'Restaurant Manager',
 		context: 'Orlando',
 	},
-];
+].map((item) => ({
+	...item,
+	initials: item.author
+		.split(' ')
+		.map((word) => word[0])
+		.join(''),
+}));
 ---
 
 <section id="testimonials" class="section section-alt testimonials">
@@ -37,8 +43,11 @@ const testimonials = [
 					<p class="testimonials__quote">{item.quote}</p>
 					<hr class="divider" />
 					<footer class="testimonials__footer">
-						<span class="testimonials__author">{item.author}</span>
-						<span class="testimonials__context">{item.context}</span>
+						<span class="testimonials__avatar" aria-hidden="true">{item.initials}</span>
+						<span class="testimonials__footer-text">
+							<span class="testimonials__author">{item.author}</span>
+							<span class="testimonials__context">{item.context}</span>
+						</span>
 					</footer>
 				</blockquote>
 			))}
@@ -60,6 +69,12 @@ const testimonials = [
 		padding: clamp(2rem, 4vw, 2.75rem);
 		box-shadow: var(--shadow-sm);
 		position: relative;
+		transition: transform 0.22s var(--ease-out), box-shadow 0.22s var(--ease-out);
+	}
+
+	.testimonials__card:hover {
+		transform: translateY(-4px);
+		box-shadow: var(--shadow-md);
 	}
 
 	.testimonials__stars {
@@ -82,8 +97,30 @@ const testimonials = [
 
 	.testimonials__footer {
 		display: flex;
-		flex-direction: column;
+		align-items: center;
+		gap: 0.85rem;
 		margin-top: 1rem;
+	}
+
+	.testimonials__avatar {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 44px;
+		height: 44px;
+		flex-shrink: 0;
+		border-radius: 50%;
+		background: var(--color-primary);
+		color: #fff;
+		font-family: var(--font-heading);
+		font-weight: 700;
+		font-size: 0.95rem;
+		letter-spacing: 0.02em;
+	}
+
+	.testimonials__footer-text {
+		display: flex;
+		flex-direction: column;
 	}
 
 	.testimonials__author {

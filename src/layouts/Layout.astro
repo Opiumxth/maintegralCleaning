@@ -18,7 +18,7 @@ const {
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
 		<meta name="generator" content={Astro.generator} />
-		<meta name="theme-color" content="#1B2A4A" />
+		<meta name="theme-color" content="#1C2E55" />
 
 		<title>{title}</title>
 		<meta name="description" content={description} />
@@ -30,7 +30,7 @@ const {
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link
-			href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap"
+			href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap"
 			rel="stylesheet"
 		/>
 	</head>
@@ -43,14 +43,16 @@ const {
 <style is:global>
 	:root {
 		--color-primary: #1c2e55;
-		--color-accent: #54431c;
+		--color-header: #142443;
+		--color-footer: #142443;
 		--color-secondary: #566994;
+		--color-accent: #54431c;
 		--color-warm: #a99870;
 		--color-bg-alt: #b0bbd4;
 		--color-bg: #f5f2ea;
 
-		--font-heading: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-		--font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+		--font-heading: 'Sora', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+		--font-body: 'Sora', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
 		--container-width: 1200px;
 		--header-height: 84px;
@@ -183,12 +185,12 @@ const {
 	}
 
 	.section {
-		padding-block: clamp(4rem, 8vw, 7rem);
+		padding-block: clamp(3rem, 5vw, 4.5rem);
 		position: relative;
 	}
 
 	.section-alt {
-		background: var(--color-bg-alt);
+		background: var(--color-bg);
 	}
 
 	.section-dark {
@@ -213,7 +215,7 @@ const {
 
 	.section-header {
 		max-width: 640px;
-		margin-bottom: clamp(2.5rem, 5vw, 3.5rem);
+		margin-bottom: clamp(2rem, 4vw, 3rem);
 	}
 
 	.section-header--center {
@@ -234,13 +236,13 @@ const {
 	}
 
 	.section-title {
-		font-size: clamp(1.85rem, 5vw, 2.5rem);
+		font-size: clamp(2.15rem, 5.8vw, 2.9rem);
 		margin-block: 0.6em 0;
 	}
 
 	@media (min-width: 1024px) {
 		.section-title {
-			font-size: clamp(2.5rem, 2.8vw, 3rem);
+			font-size: clamp(2.9rem, 3.2vw, 3.5rem);
 		}
 	}
 
@@ -277,7 +279,7 @@ const {
 		border-radius: var(--radius);
 		font-weight: 600;
 		font-size: 0.95rem;
-		white-space: nowrap;
+		white-space: normal;
 		text-align: center;
 		border: 2px solid transparent;
 		transition:
@@ -285,12 +287,6 @@ const {
 			color 0.18s var(--ease-out),
 			border-color 0.18s var(--ease-out),
 			transform 0.15s var(--ease-out);
-	}
-
-	@media (max-width: 480px) {
-		.btn {
-			white-space: normal;
-		}
 	}
 
 	.btn:active {
