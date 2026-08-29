@@ -1,5 +1,7 @@
 ---
-const points = [
+import Photo from './Photo.astro';
+
+const stats = [
 	{
 		title: '2022',
 		description: 'Founded',
@@ -7,96 +9,69 @@ const points = [
 	},
 	{
 		title: '10+ Years',
-		description: 'Combined team experience',
+		description: 'Combined experience',
 		icon: 'M12 3l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.6 9.1l5.8-.8L12 3Z',
 	},
 	{
 		title: 'Orlando & Tampa',
-		description: 'Service area coverage',
+		description: 'Service areas',
 		icon: 'M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z',
 		circle: true,
 	},
 	{
 		title: 'Insured & Bonded',
-		description: 'Full coverage on every job',
+		description: 'Every job covered',
 		icon: 'M12 3l7 3v6c0 5-3.2 8.5-7 9-3.8-.5-7-4-7-9V6Z M9 12.2l2 2 4-4.4',
-	},
-	{
-		title: 'Experience with High-Demand Sites',
-		description: 'Trained to handle demanding, high-traffic commercial environments.',
-		icon: 'star',
-	},
-	{
-		title: 'Restaurant Cleaning Specialists',
-		description: 'Deep familiarity with restaurant and fast-food sanitation standards.',
-		icon: 'fork',
-	},
-	{
-		title: 'Biodegradable Products',
-		description: 'Effective, environmentally responsible cleaning products.',
-		icon: 'leaf',
-	},
-	{
-		title: '24/7 Support',
-		description: 'Always reachable to schedule, adjust, or resolve requests.',
-		icon: 'clock',
 	},
 ];
 ---
 
-<section id="why-us" class="section section-alt why-us">
-	<span class="why-us__watermark" aria-hidden="true">
-		<svg viewBox="0 0 48 48" fill="none">
-			<path d="M6 22 24 7 42 22" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
-			<path d="M11 19v21h26V19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
-			<path d="M20 40V28h8v12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
-		</svg>
-	</span>
-
+<section id="why-us" class="section why-us">
 	<div class="container">
-		<div class="section-header section-header--center reveal">
-			<span class="eyebrow">Why Choose Us</span>
-			<h2 class="section-title">Reliability You Can Count On</h2>
-			<hr class="divider" />
+		<div class="why-us__intro">
+			<div class="why-us__visual reveal">
+				<div class="why-us__image-wrap">
+					<Photo
+						src="/nosotros.png"
+						alt="Maintegral Cleaning crew member servicing a commercial space"
+					/>
+					<div class="why-us__scrim"></div>
+					<span class="why-us__caption">Trusted by Central Florida businesses.</span>
+				</div>
+			</div>
+
+			<div class="why-us__content reveal" style="--reveal-delay:0.12s">
+				<span class="eyebrow">Why Choose Us</span>
+				<h2 class="section-title">Reliability You Can Count On</h2>
+				<hr class="divider" />
+
+				<p class="why-us__lead">
+					Backed by real experience, real coverage, and a team that shows up every time.
+				</p>
+
+				<a class="btn btn-primary why-us__cta" href="#services">
+					View Services
+					<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+						<path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+					</svg>
+				</a>
+			</div>
 		</div>
 
-		<div class="why-us__grid">
-			{points.map((item, i) => (
-				<div class="why-us__card reveal" style={`--reveal-delay:${(i % 4) * 0.08}s`}>
-					<span class="why-us__icon">
-						{item.icon === 'star' && (
-							<svg viewBox="0 0 24 24" fill="none">
-								<path d="M12 3l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.6 9.1l5.8-.8L12 3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path>
-							</svg>
-						)}
-						{item.icon === 'fork' && (
-							<svg viewBox="0 0 24 24" fill="none">
-								<path d="M6 2v6a1.5 1.5 0 0 0 3 0V2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
-								<path d="M7.5 2v18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
-								<path d="M17 2c-2.2 1.4-3 4-3 6.5 0 1.9 1 3 2 3.5V20" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
-							</svg>
-						)}
-						{item.icon === 'leaf' && (
-							<svg viewBox="0 0 24 24" fill="none">
-								<path d="M20 4c-9 0-15 5-15 13 0 1.5.3 2.5.3 2.5S6 20 8 18c6-6 12-8 12-14Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path>
-								<path d="M5 19c3-5 7-9 12-12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path>
-							</svg>
-						)}
-						{item.icon === 'clock' && (
-							<svg viewBox="0 0 24 24" fill="none">
-								<circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"></circle>
-								<path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
-							</svg>
-						)}
-						{item.icon !== 'star' && item.icon !== 'fork' && item.icon !== 'leaf' && item.icon !== 'clock' && (
-							<svg viewBox="0 0 24 24" fill="none">
-								<path d={item.icon} stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
-								{item.circle && <circle cx="12" cy="10" r="2.4" stroke="currentColor" stroke-width="1.6"></circle>}
-							</svg>
-						)}
-					</span>
-					<h3 class="why-us__title">{item.title}</h3>
-					<p class="why-us__desc">{item.description}</p>
+		<div class="why-us__stats">
+			{stats.map((item, i) => (
+				<div class="why-us__stat reveal" style={`--reveal-delay:${0.08 + i * 0.07}s`}>
+					<div class="why-us__stat-icon">
+						<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+							<path d={item.icon} stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+							{item.circle && <circle cx="12" cy="10" r="2.4" stroke="currentColor" stroke-width="1.5"></circle>}
+						</svg>
+					</div>
+
+					<div class="why-us__stat-content">
+						<strong class="why-us__stat-title">{item.title}</strong>
+						<span class="why-us__stat-description">{item.description}</span>
+					</div>
 				</div>
 			))}
 		</div>
@@ -105,70 +80,170 @@ const points = [
 
 <style>
 	.why-us {
-		overflow: hidden;
+		background: #fff;
 	}
 
-	.why-us__watermark {
-		position: absolute;
-		top: -5%;
-		right: -4%;
-		width: clamp(220px, 30vw, 420px);
+	.why-us__intro {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: clamp(2.5rem, 6vw, 4rem);
+		align-items: center;
+	}
+
+	.why-us__content {
+		max-width: 560px;
+	}
+
+	.why-us__lead {
+		margin-top: 1.25rem;
+		max-width: 46ch;
 		color: var(--color-primary);
-		opacity: 0.035;
+		font-size: 1.05rem;
+	}
+
+	.why-us__cta {
+		margin-top: 1.75rem;
+	}
+
+	.why-us__visual {
+		width: 100%;
+	}
+
+	.why-us__image-wrap {
+		position: relative;
+		width: 100%;
+		aspect-ratio: 4 / 3;
+		overflow: hidden;
+		border-radius: 12px;
+		box-shadow: var(--shadow-md);
+	}
+
+	.why-us__image-wrap :global(.media) {
+		width: 100%;
+		height: 100%;
+	}
+
+	.why-us__scrim {
+		position: absolute;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		height: 45%;
+		background: color-mix(in srgb, var(--color-header) 70%, transparent);
 		pointer-events: none;
 	}
 
-	.why-us__grid {
+	.why-us__caption {
+		position: absolute;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		padding: clamp(1.1rem, 3vw, 1.5rem);
+		color: #fff;
+		font-weight: 600;
+		font-size: 1rem;
+	}
+
+	.why-us__stats {
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-		gap: 1.5rem;
-		max-width: 1200px;
-		margin-inline: auto;
+		grid-template-columns: 1fr;
+		margin-top: clamp(3.5rem, 7vw, 5.5rem);
+		border-top: 1px solid color-mix(in srgb, var(--color-primary) 12%, transparent);
+		border-bottom: 1px solid color-mix(in srgb, var(--color-primary) 12%, transparent);
 	}
 
-	.why-us__card {
-		padding: 1.5rem;
-		border-radius: var(--radius);
-		background: var(--color-bg);
-		border-top: 3px solid var(--color-warm);
-		transition: transform 0.22s var(--ease-out), box-shadow 0.22s var(--ease-out);
+	.why-us__stat {
+		display: flex;
+		align-items: center;
+		gap: 1rem;
+		min-height: 105px;
+		padding: 1.25rem 0;
+		border-bottom: 1px solid color-mix(in srgb, var(--color-primary) 10%, transparent);
 	}
 
-	.why-us__card:hover {
-		transform: translateY(-4px);
-		box-shadow: var(--shadow-sm);
+	.why-us__stat:last-child {
+		border-bottom: 0;
 	}
 
-	.why-us__icon {
-		display: inline-flex;
+	.why-us__stat-icon {
+		display: flex;
 		align-items: center;
 		justify-content: center;
-		width: 44px;
-		height: 44px;
-		border-radius: var(--radius);
-		background: color-mix(in srgb, var(--color-warm) 22%, var(--color-bg));
+		flex: 0 0 auto;
+		width: 42px;
+		height: 42px;
+		border-radius: 10px;
+		background: color-mix(in srgb, var(--color-warm) 18%, var(--color-bg));
 		color: var(--color-accent);
 	}
 
-	.why-us__icon svg {
+	.why-us__stat-icon svg {
 		width: 20px;
 		height: 20px;
 	}
 
-	.why-us__title {
-		margin-top: 1rem;
-		font-size: 1.02rem;
+	.why-us__stat-content {
+		display: flex;
+		flex-direction: column;
+		min-width: 0;
 	}
 
-	.why-us__desc {
-		margin-top: 0.5rem;
-		font-size: 0.9rem;
+	.why-us__stat-title {
 		color: var(--color-primary);
+		font-size: 1rem;
+		font-weight: 700;
+		line-height: 1.3;
+	}
+
+	.why-us__stat-description {
+		margin-top: 0.25rem;
+		color: color-mix(in srgb, var(--color-primary) 60%, transparent);
+		font-size: 0.8rem;
+		line-height: 1.4;
 	}
 
 	@media (min-width: 700px) {
-		.why-us__grid {
+		.why-us__stats {
+			grid-template-columns: repeat(2, 1fr);
+			column-gap: 2.5rem;
+		}
+
+		.why-us__stat:nth-child(1),
+		.why-us__stat:nth-child(2) {
+			border-bottom: 1px solid color-mix(in srgb, var(--color-primary) 10%, transparent);
+		}
+
+		.why-us__stat:nth-child(3),
+		.why-us__stat:nth-child(4) {
+			border-bottom: 0;
+		}
+	}
+
+	@media (min-width: 960px) {
+		.why-us__intro {
+			grid-template-columns: 1fr 1fr;
+		}
+
+		.why-us__stats {
 			grid-template-columns: repeat(4, 1fr);
+			column-gap: 0;
+			margin-top: 5rem;
+		}
+
+		.why-us__stat {
+			min-height: 110px;
+			padding: 1rem clamp(1rem, 2.5vw, 2rem);
+			border-bottom: 0;
+			border-right: 1px solid color-mix(in srgb, var(--color-primary) 10%, transparent);
+		}
+
+		.why-us__stat:first-child {
+			padding-left: 0;
+		}
+
+		.why-us__stat:last-child {
+			border-right: 0;
+			padding-right: 0;
 		}
 	}
 </style>

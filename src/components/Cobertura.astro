@@ -1,11 +1,8 @@
 ---
 const coverage = [
-	{ label: 'Each Occurrence', amount: '$1,000,000' },
-	{ label: 'General Aggregate', amount: '$2,000,000' },
-	{ label: 'Products/Completed Operations Aggregate', amount: '$2,000,000' },
-	{ label: 'Personal & Advertising Injury', amount: '$1,000,000' },
-	{ label: 'Damage to Rented Premises', amount: '$100,000' },
-	{ label: 'Medical Expense (Any One Person)', amount: '$5,000' },
+	{ value: '$2M', label: 'General Liability Coverage' },
+	{ value: '$1M', label: 'Per Occurrence' },
+	{ value: 'Licensed & Bonded', label: 'Serving Florida since 2022' },
 ];
 ---
 
@@ -28,18 +25,22 @@ const coverage = [
 			</span>
 		</div>
 
-		<dl class="coverage__table reveal" style="--reveal-delay:0.1s">
+		<div class="coverage__stats reveal" style="--reveal-delay:0.1s">
 			{coverage.map((item) => (
-				<div class="coverage__row">
-					<dt>{item.label}</dt>
-					<dd>{item.amount}</dd>
+				<div class="coverage__stat">
+					<strong class="coverage__stat-value">{item.value}</strong>
+					<span class="coverage__stat-label">{item.label}</span>
 				</div>
 			))}
-		</dl>
+		</div>
 	</div>
 </section>
 
 <style>
+	.coverage {
+		background: #fff;
+	}
+
 	.coverage__grid {
 		display: grid;
 		grid-template-columns: 1fr;
@@ -70,41 +71,37 @@ const coverage = [
 		flex-shrink: 0;
 	}
 
-	.coverage__table {
-		margin: 0;
-		padding: clamp(1.75rem, 4vw, 2.5rem);
-		border-radius: var(--radius);
-		background: color-mix(in srgb, var(--color-warm) 12%, var(--color-bg));
+	.coverage__stats {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 1.75rem;
 	}
 
-	.coverage__row {
+	.coverage__stat {
 		display: flex;
-		flex-wrap: wrap;
-		justify-content: space-between;
-		align-items: baseline;
-		gap: 0.5rem 1.5rem;
-		padding-block: 0.9rem;
-		border-top: 1px solid var(--color-warm);
+		flex-direction: column;
+		padding-top: 1.1rem;
+		border-top: 3px solid var(--color-warm);
 	}
 
-	.coverage__row:first-child {
-		border-top: none;
-		padding-top: 0;
-	}
-
-	.coverage__row dt {
-		font-size: 0.92rem;
-		color: var(--color-primary);
-		max-width: 30ch;
-	}
-
-	.coverage__row dd {
-		margin: 0;
+	.coverage__stat-value {
 		font-family: var(--font-heading);
-		font-weight: 700;
-		font-size: 1.05rem;
+		font-weight: 800;
+		font-size: clamp(1.6rem, 2.6vw, 2rem);
 		color: var(--color-primary);
-		white-space: nowrap;
+		line-height: 1.15;
+	}
+
+	.coverage__stat-label {
+		margin-top: 0.4rem;
+		font-size: 0.88rem;
+		color: color-mix(in srgb, var(--color-primary) 65%, transparent);
+	}
+
+	@media (min-width: 640px) {
+		.coverage__stats {
+			grid-template-columns: repeat(3, 1fr);
+		}
 	}
 
 	@media (min-width: 860px) {

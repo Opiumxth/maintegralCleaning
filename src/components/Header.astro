@@ -195,7 +195,7 @@ const links = [
 	@media (max-width: 899.98px) {
 		.nav {
 			position: fixed;
-			top: var(--header-height);
+			top: 84px;
 			left: 0;
 			right: 0;
 			flex-direction: column;
@@ -206,6 +206,7 @@ const links = [
 			max-height: 0;
 			overflow: hidden;
 			transition: max-height 0.3s ease;
+			z-index: 999;
 		}
 
 		.nav.is-open {

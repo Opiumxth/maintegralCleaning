@@ -14,6 +14,7 @@ export const ADDRESS_FULL = `${ADDRESS_LINE1}, ${ADDRESS_LINE2}`;
 
 export const INSTAGRAM_URL = 'https://www.instagram.com/maintegralcleaning';
 export const FACEBOOK_URL = 'https://www.facebook.com/profile.php?id=61556122370764';
+export const TIKTOK_URL = 'https://www.tiktok.com/@maintegral.cleaning';
 
 const WHATSAPP_DEFAULT_MESSAGE =
   "Hi Maintegral Cleaning, I'd like to request a quote for commercial cleaning services.";

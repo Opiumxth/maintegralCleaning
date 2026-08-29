@@ -3,6 +3,16 @@ import Photo from './Photo.astro';
 import { getWhatsappUrl } from '../lib/contact';
 
 const whatsappUrl = getWhatsappUrl();
+
+const serviceTicker = [
+	{ label: 'Landlords & Property Managers', icon: 'building' },
+	{ label: 'Office & Commercial Space', icon: 'office' },
+	{ label: 'Window Cleaning', icon: 'window' },
+	{ label: 'Restaurant & Fast-Food Facilities', icon: 'restaurant' },
+	{ label: 'Floor Care & Treatment', icon: 'floor' },
+	{ label: 'Night Commercial Cleaning', icon: 'night' },
+	{ label: 'Post-Construction Cleaning', icon: 'construction' },
+];
 ---
 
 <section id="hero" class="hero">
@@ -46,7 +56,7 @@ const whatsappUrl = getWhatsappUrl();
 						<path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.372-.025-.521-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"></path>
 						<path fill="currentColor" d="M12.004 2.003c-5.514 0-9.997 4.483-9.997 9.997 0 1.763.462 3.483 1.34 4.997L2 22l5.116-1.341a9.96 9.96 0 0 0 4.888 1.281h.004c5.514 0 9.997-4.483 9.997-9.997 0-2.671-1.04-5.182-2.929-7.071a9.93 9.93 0 0 0-7.072-2.869zm0 18.174h-.003a8.19 8.19 0 0 1-4.174-1.143l-.3-.178-3.036.797.81-2.96-.196-.304a8.166 8.166 0 0 1-1.257-4.389c0-4.516 3.674-8.19 8.192-8.19a8.14 8.14 0 0 1 5.792 2.401 8.14 8.14 0 0 1 2.398 5.793c0 4.517-3.675 8.191-8.192 8.191z"></path>
 					</svg>
-					Request a Quote via WhatsApp
+					Request a Free Quote
 				</a>
 				<a class="btn btn-secondary hero__btn-secondary" href="#services">
 					View Services
@@ -55,6 +65,67 @@ const whatsappUrl = getWhatsappUrl();
 					</svg>
 				</a>
 			</div>
+		</div>
+	</div>
+
+	<div class="hero__ticker" aria-label="Services we provide">
+		<div class="hero__ticker-track">
+			{[...serviceTicker, ...serviceTicker].map((service) => (
+				<span class="hero__ticker-item">
+					<span class={`hero__ticker-icon hero__ticker-icon--${service.icon}`} aria-hidden="true">
+						{service.icon === 'building' && (
+							<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+								<path d="M5 21V4.5A1.5 1.5 0 0 1 6.5 3h7A1.5 1.5 0 0 1 15 4.5V21" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+								<path d="M3 21h18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+								<path d="M8 7h2M12 7h2M8 11h2M12 11h2M8 15h2M12 15h2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+							</svg>
+						)}
+						{service.icon === 'office' && (
+							<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+								<path d="M4 21V6.5A1.5 1.5 0 0 1 5.5 5h7A1.5 1.5 0 0 1 14 6.5V21" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+								<path d="M10 21V10a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v11" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+								<path d="M7 8h2M7 11h2M7 14h2M7 17h2M16 13h2M16 16h2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+							</svg>
+						)}
+						{service.icon === 'window' && (
+							<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+								<rect x="4.5" y="4.5" width="15" height="15" rx="1.5" stroke="currentColor" stroke-width="1.6"/>
+								<path d="M12 4.5V19.5M4.5 12h15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+								<path d="M18.5 6.5l.7 1.5 1.5.7-1.5.7-.7 1.5-.7-1.5-1.5-.7 1.5-.7.7-1.5Z" fill="currentColor"/>
+							</svg>
+						)}
+						{service.icon === 'restaurant' && (
+							<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+								<path d="M5 11h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+								<path d="M7 11c0-2.2 2-4 5-4s5 1.8 5 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+								<path d="M6 11v7h12v-7" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+								<path d="M9 7.5V5M12 7.5V5M15 7.5V5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+							</svg>
+						)}
+						{service.icon === 'floor' && (
+							<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+								<path d="M4 18h16M6 14h6M14 14h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+								<path d="M7 4l6 6-3 3-6-6 3-3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+								<path d="M9 13l-2 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+							</svg>
+						)}
+						{service.icon === 'night' && (
+							<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+								<path d="M15.5 4.5a7.5 7.5 0 1 0 4 10.6 8 8 0 0 1-4-10.6Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+								<path d="M7 6.5l.4.9.9.4-.9.4-.4.9-.4-.9-.9-.4.9-.4.4-.9ZM18 13l.5 1.1 1.1.5-1.1.5-.5 1.1-.5-1.1-1.1-.5 1.1-.5.5-1.1Z" fill="currentColor"/>
+							</svg>
+						)}
+						{service.icon === 'construction' && (
+							<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+								<path d="M6 16h12l-1.2-6.2A1.5 1.5 0 0 0 15.3 8H8.7a1.5 1.5 0 0 0-1.5 1.8L6 16Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+								<path d="M8.5 8V7a3.5 3.5 0 0 1 7 0v1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+								<path d="M4 18h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+							</svg>
+						)}
+					</span>
+					<span>{service.label}</span>
+				</span>
+			))}
 		</div>
 	</div>
 </section>
@@ -109,7 +180,7 @@ const whatsappUrl = getWhatsappUrl();
 	.hero__content {
 		position: relative;
 		z-index: 1;
-		padding-block: calc(var(--header-height) + 2rem) 4rem;
+		padding-block: calc(var(--header-height) + 2rem) clamp(5.5rem, 8vw, 7rem);
 		display: grid;
 		grid-template-columns: 1fr;
 		gap: 2rem;
@@ -122,7 +193,8 @@ const whatsappUrl = getWhatsappUrl();
 	}
 
 	.hero__eyebrow {
-		color: var(--color-warm);
+		color: #fff;
+		font-size: 0.8rem;
 	}
 
 	.hero__eyebrow svg {
@@ -144,7 +216,7 @@ const whatsappUrl = getWhatsappUrl();
 
 	.hero__lede {
 		font-size: 1.1rem;
-		color: rgba(255, 255, 255, 0.85);
+		color: #fff;
 		max-width: 42ch;
 	}
 
@@ -153,6 +225,68 @@ const whatsappUrl = getWhatsappUrl();
 		flex-wrap: wrap;
 		gap: 1rem;
 		margin-top: 1.75rem;
+	}
+
+	.hero__actions .btn {
+		display: inline-flex;
+		align-items: center;
+		flex-wrap: nowrap;
+		white-space: nowrap;
+	}
+
+	.hero__ticker {
+		position: absolute;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		z-index: 2;
+		overflow: hidden;
+		background: var(--color-header);
+		border-top: 1px solid rgba(245, 242, 234, 0.16);
+	}
+
+	.hero__ticker-track {
+		display: flex;
+		align-items: center;
+		width: max-content;
+		animation: hero-ticker-scroll 44s linear infinite;
+	}
+
+	@keyframes hero-ticker-scroll {
+		from {
+			transform: translateX(0);
+		}
+		to {
+			transform: translateX(-50%);
+		}
+	}
+
+	.hero__ticker-item {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.65rem;
+		padding: 0.9rem 1.15rem;
+		white-space: nowrap;
+		font-size: 0.78rem;
+		font-weight: 600;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: #f5f2ea;
+	}
+
+	.hero__ticker-icon {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 1.15rem;
+		height: 1.15rem;
+		color: #f5f2ea;
+		flex-shrink: 0;
+	}
+
+	.hero__ticker-icon svg {
+		width: 100%;
+		height: 100%;
 	}
 
 	@media (min-width: 1200px) {
@@ -168,6 +302,12 @@ const whatsappUrl = getWhatsappUrl();
 
 		.hero h1 {
 			font-size: clamp(4.5rem, 4vw, 5rem);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.hero__ticker-track {
+			animation: none;
 		}
 	}
 
