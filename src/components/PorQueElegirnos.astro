@@ -35,7 +35,6 @@ const stats = [
 						src="/nosotros.png"
 						alt="Maintegral Cleaning crew member servicing a commercial space"
 					/>
-					<div class="why-us__scrim"></div>
 					<span class="why-us__caption">Trusted by Central Florida businesses.</span>
 				</div>
 			</div>
@@ -123,16 +122,6 @@ const stats = [
 		height: 100%;
 	}
 
-	.why-us__scrim {
-		position: absolute;
-		left: 0;
-		right: 0;
-		bottom: 0;
-		height: 45%;
-		background: color-mix(in srgb, var(--color-header) 70%, transparent);
-		pointer-events: none;
-	}
-
 	.why-us__caption {
 		position: absolute;
 		left: 0;
@@ -142,6 +131,7 @@ const stats = [
 		color: #fff;
 		font-weight: 600;
 		font-size: 1rem;
+		text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6), 0 1px 8px rgba(0, 0, 0, 0.4);
 	}
 
 	.why-us__stats {
