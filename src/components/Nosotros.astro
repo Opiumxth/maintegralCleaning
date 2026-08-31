@@ -16,18 +16,26 @@ import Photo from './Photo.astro';
 			<h2 class="section-title">Experience You Can Trust</h2>
 			<hr class="divider" />
 
+			<p class="about__tagline">Details That Make the Difference</p>
+
 			<p class="about__text">
 				Maintegral Cleaning LLC was formally founded in 2022, but our team brings more than
-				10 years of combined experience in commercial cleaning to every job site.
+				10 years of experience providing professional commercial cleaning services — helping
+				businesses maintain their facilities spotless, safe, and ready to operate at the
+				highest standards.
 			</p>
 			<p class="about__text">
-				We specialize in the demanding standards of restaurant and fast-food environments,
-				while also serving offices, retail spaces, and commercial buildings throughout Orlando
-				and Tampa Bay.
+				We specialize in professional cleaning solutions for restaurants, offices, commercial
+				buildings, and high-traffic areas throughout Orlando and Tampa Bay, where presentation,
+				hygiene, and compliance with sanitary standards are essential.
 			</p>
 			<p class="about__text">
-				Every member of our crew is trained and uniformed, and held to the same standard:
-				show up on time, do the job right, and leave every space ready for business.
+				Every member of our crew is trained and uniformed, working with efficient methods, the
+				right equipment, and high-quality products — adapting to each client's protocols to
+				deliver consistent, reliable results, every time.
+			</p>
+			<p class="about__closing">
+				We are the team you call when you need results others cannot deliver.
 			</p>
 		</div>
 	</div>
@@ -59,13 +67,24 @@ import Photo from './Photo.astro';
 		max-width: 60ch;
 	}
 
+	.about__tagline {
+		margin-top: 1.25rem;
+		color: var(--color-accent);
+		font-size: 1.2rem;
+		font-style: italic;
+		font-weight: 600;
+	}
+
 	.about__text {
 		margin-top: 1.25rem;
 		font-size: 1.05rem;
 	}
 
-	.about__text:first-of-type {
-		margin-top: 1.5rem;
+	.about__closing {
+		margin-top: 1.75rem;
+		font-size: 1.1rem;
+		font-weight: 700;
+		color: var(--color-primary);
 	}
 
 	@media (min-width: 860px) {

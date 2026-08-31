@@ -1,10 +1,10 @@
 export const BUSINESS_NAME = 'Maintegral Cleaning LLC';
 
-export const OFFICE_PHONE_DISPLAY = '+1 (407) 219-2753';
-export const OFFICE_PHONE_TEL = '+14072192753';
+export const OFFICE_PHONE_DISPLAY = '+1 (407) 801-2024';
+export const OFFICE_PHONE_TEL = '+14078012024';
 
-export const WHATSAPP_PHONE_DISPLAY = '+1 (407) 801-2024';
-export const WHATSAPP_DIGITS = '14078012024';
+export const WHATSAPP_PHONE_DISPLAY = '+1 (407) 219-2753';
+export const WHATSAPP_DIGITS = '14072192753';
 
 export const EMAIL = 'maintegralcleaning1@gmail.com';
 
