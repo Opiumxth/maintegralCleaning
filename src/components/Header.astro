@@ -65,6 +65,7 @@ const links = [
 		align-items: center;
 		justify-content: space-between;
 		gap: 1rem;
+		min-height: var(--header-height);
 		padding-block: 1rem;
 	}
 
@@ -195,7 +196,7 @@ const links = [
 	@media (max-width: 899.98px) {
 		.nav {
 			position: fixed;
-			top: 84px;
+			top: var(--header-height);
 			left: 0;
 			right: 0;
 			flex-direction: column;

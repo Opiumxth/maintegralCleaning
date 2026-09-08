@@ -5,31 +5,28 @@ const industries = [
 	{
 		title: 'Restaurants',
 		description:
-			'Specialized cleaning for kitchens, dining areas, and customer spaces, keeping your facility sanitary and ready for business.',
+			'Specialized cleaning ensuring kitchens, dining areas, and customer spaces stay clean, sanitary, and compliant with health standards.',
 		image: '/industry-restaurants.jpg',
 	},
 	{
 		title: 'Office Buildings',
-		description:
-			'Professional cleaning that keeps workspaces fresh, productive, and welcoming for employees and visitors.',
+		description: 'A clean office promotes productivity and professionalism for employees and visitors.',
 		image: '/industry-office.jpg',
 	},
 	{
 		title: 'Retail Stores',
 		description:
-			'Spotless environments that create a positive customer experience and reinforce your brand image.',
+			'Spotless environments that enhance the customer experience and reflect a professional brand image.',
 		image: '/industry-retail.jpg',
 	},
 	{
 		title: 'Commercial Buildings',
-		description:
-			'Consistent cleaning standards that keep shared spaces safe, attractive, and comfortable for everyone.',
+		description: 'High standards of cleanliness for safe, attractive environments for tenants and visitors.',
 		image: '/industry-commercial.jpg',
 	},
 	{
 		title: 'High-Traffic Facilities',
-		description:
-			'Detailed, reliable cleaning for busy facilities that require consistent attention throughout the day.',
+		description: 'Consistent, detailed cleaning for spaces with constant customer flow.',
 		image: '/industry-hightraffic.jpg',
 	},
 ];
@@ -546,23 +543,10 @@ const positionFor = (i: number) => {
 		}
 
 
-		.who-we-serve__slide[data-position='prev'] {
-			transform:
-				translateX(-50%)
-				translateX(calc(-100% - 20px))
-				scale(0.82);
-
-			opacity: 0.25;
-		}
-
-
+		.who-we-serve__slide[data-position='prev'],
 		.who-we-serve__slide[data-position='next'] {
-			transform:
-				translateX(-50%)
-				translateX(calc(100% + 20px))
-				scale(0.82);
-
-			opacity: 0.25;
+			opacity: 0;
+			pointer-events: none;
 		}
 
 
